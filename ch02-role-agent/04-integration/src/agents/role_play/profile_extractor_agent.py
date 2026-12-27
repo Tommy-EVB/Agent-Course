@@ -81,7 +81,7 @@ class ProfileExtractorAgent(InheritedProfileExtractorAgent):
 				print(f"  [TOOL {iteration}] {name_of_tool}({json.dumps(arguments, ensure_ascii=False)[:300]})")
 				result = self._registry.execute(name_of_tool, **arguments)
 				print(f"  [RESULT {iteration}] {result[:300]}")
-				if name_of_tool in {"wikipedia_query", "web_search", "read_url"}:
+				if name_of_tool in {"wikipedia_query", "web_search", "read_url", "baidu_baike_query"}:
 					collected_sources.append(result)
 				if name_of_tool == "extract_features":
 					try:

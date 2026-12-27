@@ -26,6 +26,7 @@ ProfileExtractorAgent — 基于 Function Calling 的 Agent 循环。
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from openai.types.chat import (
 	ChatCompletionAssistantMessageParam,
@@ -67,6 +68,7 @@ class ProfileExtractorAgent:
 			*,
 			tavily_search: TavilySearch | None = None,
 			wikipedia_search: WikipediaSearch | None = None,
+			baidu_baike_search: Any | None = None,
 			read_url: ReadUrl | None = None,
 			save_yaml: SaveYaml | None = None,
 			extract_profile: ExtractProfile | None = None,
@@ -77,6 +79,7 @@ class ProfileExtractorAgent:
 		:param max_iterations:   最大循环轮数，防止无限循环
 		:param tavily_search:    Tavily 搜索工具实例，为 None 则不注册
 		:param wikipedia_search: Wikipedia 搜索工具实例，为 None 则不注册
+		:param baidu_baike_search: 百度百科搜索工具实例（国内可直连兜底），为 None 则不注册
 		:param read_url:         网页内容抓取工具实例，为 None 则不注册
 		:param save_yaml:        YAML 保存工具实例，为 None 则不注册
 		:param extract_profile:  特征提取工具实例，为 None 则不注册
@@ -87,7 +90,7 @@ class ProfileExtractorAgent:
 
 		# ── 工具注册中心（内部构建）──
 		self._registry: ToolRegistry = ToolRegistry()
-		for tool in (tavily_search, wikipedia_search, read_url, save_yaml, extract_profile):
+		for tool in (tavily_search, wikipedia_search, baidu_baike_search, read_url, save_yaml, extract_profile):
 			if tool is not None:
 				self._registry.register(tool.to_tool_def())
 

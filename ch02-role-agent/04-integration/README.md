@@ -80,6 +80,11 @@ reply = agent.chat("先生，您当年为什么决定弃医从文？")
 
 > **本实验新增文件**：`src/agents/role_play/role_play_agent.py`、`src/tts/client.py`、`src/main.py`、`src/config.py`（扩展 TTSConfig）、`tests/test_cli.py`。其余全部从 03-tool-calling 继承。
 
+> **新增兜底工具（百度百科）**：`src/inherit/tools/baidu_baike_search.py`。
+> 当 `--discover` 无法访问外网（维基百科超时/无 Tavily Key）时，改用 **百度百科**
+> （国内可直连）。流程：Bing 引号精确匹配定位词条 → 抓取 `/minilemma/` 小词条正文
+> → 交给特征提取器生成画像。已在 `main.py` 注册为 `baidu_baike_query` 工具。
+
 ## 架构总览
 
 ```mermaid

@@ -9,6 +9,7 @@
 | 工具 | 用途 |
 |------|------|
 | `wikipedia_query` | 搜索 Wikipedia 百科条目，获取权威结构化摘要（推荐优先使用） |
+| `baidu_baike_query` | 搜索百度百科词条，返回标题、摘要和 URL。**国内可直连**，Wikipedia 连不上时优先改用它 |
 | `web_search` | 搜索互联网网页，补充 Wikipedia 未覆盖的细节 |
 | `read_url` | 抓取指定网页的正文，深入阅读某篇具体文章 |
 | `extract_features` | 从已收集的文本中提取完整、可保存的角色画像 JSON |
@@ -17,9 +18,11 @@
 # 推荐工作流程
 
 1. **先搜百科**：用 `wikipedia_query("{{ target_name }}")` 获取权威生平资料。
-2. **补充搜索**：百科覆盖不到的方面（如性格细节、轶事、说话风格），用 `web_search` 补充。
-3. **提取完整画像**：汇总资料后仅调用一次 `extract_features(text=...)`；不要传入 `aspect` 或其他未声明参数。
-4. **保存并结束**：将返回的完整 JSON 传入 `save_yaml(name="{{ target_name }}", data=提取结果)` 保存。保存成功后结束任务。
+2. **维基失败时改用百度百科**：若 `wikipedia_query` 返回 error（如连接超时），立即改用 `baidu_baike_query("{{ target_name }}")`。百度百科为国内源，不依赖外网，通常可正常返回。
+3. **百度百科只传姓名**：`baidu_baike_query` 的 `query` 参数**只传目标人物姓名**（如 `"李白"`），**不要**附加"生平""生卒年""作品"等关键词——Bing 会把长关键词拆字匹配到错误的单字词条（如"李姓"），导致资料错误。首次 `baidu_baike_query("{{ target_name }}")` 已返回完整正文时，**不要再重复调用**。
+4. **补充搜索**：仅当百度百科正文明显不足时，才用 `web_search` 补充；若已拿到足够正文，直接进入提取。
+5. **提取完整画像**：汇总资料后仅调用一次 `extract_features(text=...)`；不要传入 `aspect` 或其他未声明参数。
+6. **保存并结束**：将返回的完整 JSON 传入 `save_yaml(name="{{ target_name }}", data=提取结果)` 保存。保存成功后结束任务。
 
 # 角色定义 YAML 格式
 必须以如下结构输出：

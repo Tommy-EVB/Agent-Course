@@ -33,6 +33,7 @@ from inherit.tools.read_url import ReadUrl
 from inherit.tools.save_yaml import SaveYaml
 from inherit.tools.tavily_search import TavilySearch
 from inherit.tools.wikipedia_search import WikipediaSearch
+from inherit.tools.baidu_baike_search import BaiduBaikeSearch
 from inherit.utils.path import get_prj_root
 from tts.client import TTSClient
 
@@ -253,6 +254,8 @@ def main() -> None:
 	save_yaml: SaveYaml = SaveYaml(output_dir)
 	# -- Wikipedia Query --
 	wikipedia_search: WikipediaSearch = WikipediaSearch()
+	# -- Baidu Baike Query (国内可直连兜底) --
+	baidu_baike_search: BaiduBaikeSearch = BaiduBaikeSearch()
 	# -- Read URL --
 	read_url: ReadUrl = ReadUrl()
 	# -- Feature Extractor --
@@ -265,6 +268,7 @@ def main() -> None:
 		max_iterations=10,
 		tavily_search=tavily_search,
 		wikipedia_search=wikipedia_search,
+		baidu_baike_search=baidu_baike_search,
 		read_url=read_url,
 		save_yaml=save_yaml,
 		extract_profile=extract_profile,
