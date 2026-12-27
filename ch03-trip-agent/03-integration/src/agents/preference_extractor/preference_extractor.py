@@ -63,7 +63,12 @@ class PreferenceExtractor:
 			temperature=0.1
 		)
 
-		raw_list: list = json.loads(response)
+		# 兼容两种 LLM 返回格式：直接数组 [...] 或带包装键 {"preferences": [...]}
+		raw = json.loads(response)
+		if isinstance(raw, dict) and "preferences" in raw:
+			raw_list: list = raw["preferences"]
+		else:
+			raw_list: list = raw
 		return [PreferenceEntry.model_validate(item) for item in raw_list]
 
 

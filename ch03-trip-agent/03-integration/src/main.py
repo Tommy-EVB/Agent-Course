@@ -83,8 +83,12 @@ def _get_prompts_dir() -> Path:
 
 
 def _get_output_dir() -> Path:
-	"""获取/创建输出目录。"""
-	p: Path = get_prj_root() / "output"
+	"""获取/创建输出目录。
+
+	默认输出到 ch03-trip-agent 项目根目录（即小章节根目录的上一级），
+	与实验报告放在同一目录下。可用 -o 指定其他路径。
+	"""
+	p: Path = get_prj_root().parent  # ch03-trip-agent 目录
 	p.mkdir(parents=True, exist_ok=True)
 	return p
 

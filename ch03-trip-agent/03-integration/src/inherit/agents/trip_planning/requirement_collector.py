@@ -141,7 +141,12 @@ class TripRequirementCollector:
 			ChatCompletionUserMessageParam(role="user", content=user_prompt),
 		]
 		raw_json: str = self._llm.chat_with_json(messages)
-		items: list[dict[str, str]] = json.loads(raw_json)
+		# 兼容两种 LLM 返回格式：直接数组 [...] 或带包装键 {"slots": [...]}
+		raw = json.loads(raw_json)
+		if isinstance(raw, dict) and "slots" in raw:
+			items: list[dict[str, str]] = raw["slots"]
+		else:
+			items: list[dict[str, str]] = raw
 		return [SlotValue.model_validate(item) for item in items]
 
 

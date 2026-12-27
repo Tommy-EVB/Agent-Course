@@ -78,7 +78,8 @@ class PreferenceMemory:
 	def _save_to_file(self) -> None:
 		"""将当前数据落盘为 JSON 文件。"""
 		self._storage_dir.mkdir(parents=True, exist_ok=True)
-		json_text: str = self._store.model_dump_json(indent=4, ensure_ascii=False)
+		# pydantic 2.x 的 model_dump_json() 已移除 ensure_ascii 参数，始终以 UTF-8 输出（中文不转义）
+		json_text: str = self._store.model_dump_json(indent=4)
 		self._storage_path.write_text(json_text, encoding="utf-8", )
 
 

@@ -1,0 +1,22 @@
+# ---- 敏感配置（含真实 API Key，禁止提交）----
+**/config.yaml
+**/config.yaml.bak
+
+# ---- Python 运行产物 ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---- 项目运行产物 ----
+**/output/
+**/data/memories/
+*.log
+
+# ---- 系统/编辑器 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

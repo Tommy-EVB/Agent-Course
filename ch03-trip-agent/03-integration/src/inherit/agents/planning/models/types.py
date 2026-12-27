@@ -77,7 +77,7 @@ class SubTask(BaseModel):
 class DecompositionResult(BaseModel):
 	"""TaskDecomposer 的输出：分解结果 + 推理链。"""
 	tasks: list[SubTask] = Field(description="分解出的子任务列表")
-	reasoning: str = Field(description="规划推理过程")
+	reasoning: str = Field(default="", description="规划推理过程")
 
 
 # ============================================================

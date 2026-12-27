@@ -14,13 +14,12 @@ llm:
   base_url: "https://api.deepseek.com"
 
   # 模型名称
-  # DeepSeek:  deepseek-v4-flash
-  # Qwen:      qwen-turbo / qwen-plus / qwen-max
-  # 智谱:     glm-4-flash / glm-4
-  # OpenAI:    gpt-4o / gpt-4o-mini
+  # DeepSeek:  deepseek-flash
+
+
   model: "deepseek-v4-flash"
 
-  # API Key（直接在此填写你的密钥）
+  # API Key（直接在此填写你的密钥，示例：sk-xxx）
   api_key_env: "sk-..."
 
 # --- 生成参数 ---
